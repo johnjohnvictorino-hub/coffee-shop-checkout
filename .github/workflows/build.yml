@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+      - name: Check the menu
+        run: node --test test/menu.test.js
+      - name: Test the checkout
+        run: node --test test/checkout.test.js
+      - name: Package the shop
+        run: npm pack
